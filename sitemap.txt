@@ -24,6 +24,7 @@ https://danoishan.github.io/work/80-percent-drop.html
 https://danoishan.github.io/work/ai-delivery-workflows.html
 https://danoishan.github.io/work/billing-journey.html
 https://danoishan.github.io/work/billing-monitoring.html
+https://danoishan.github.io/work/braze-loyalty-cutover.html
 https://danoishan.github.io/work/contact-cleanup.html
 https://danoishan.github.io/work/creative-production.html
 https://danoishan.github.io/work/journey-recovery.html

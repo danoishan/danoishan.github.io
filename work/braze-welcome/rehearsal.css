@@ -1,0 +1,23 @@
+.cutover-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 1rem 0 .25rem;
+  padding: 0;
+  border: 0;
+}
+.cutover-picker legend { padding: 0; font-weight: 600; }
+.cutover-picker label { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; cursor: pointer; }
+.cutover-picker input { margin: 0; accent-color: var(--accent); }
+.cutover-picker input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cutover-table { margin-block: .75rem; }
+.cutover-table time { display: block; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 400; }
+.cutover-table tbody th { color: var(--ink); }
+.cutover-table .needs-review td:last-child { font-weight: 700; color: var(--fault); }
+#rehearsal-summary.needs-review { border-color: var(--fault); background: var(--fault-bg); color: var(--fault); }
+.cutover-event { margin-block: .75rem; }
+.cutover-event summary { padding-block: .6rem; color: var(--accent); font-weight: 600; cursor: pointer; }
+.cutover-event .code { margin-top: 0; }
+@media (max-width: 460px) {
+  .cutover-table th, .cutover-table td { padding: .45rem .2rem; }
+}

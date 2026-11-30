@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ea">
+  <meta name="author" content="Danoishan Sinnathamby">
+  <title>Moving a Loyalty Welcome Journey to Braze | Danoishan Sinnathamby</title>
+  <meta name="description" content="A fictional technical delivery work sample. Reconcile welcome emails across Salesforce Marketing Cloud and Braze Canvas, find two routing errors and compare the corrected rehearsal.">
+  <link rel="canonical" href="https://danoishan.github.io/work/braze-loyalty-cutover.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Danoishan Sinnathamby">
+  <meta property="article:author" content="https://www.linkedin.com/in/danoishan/">
+  <meta property="og:title" content="Moving a Loyalty Welcome Journey to Braze">
+  <meta property="og:description" content="Four welcomes expected. Four sends logged. Which member was missed? Try the fictional cutover rehearsal.">
+  <meta property="og:url" content="https://danoishan.github.io/work/braze-loyalty-cutover.html">
+  <meta property="og:image" content="https://danoishan.github.io/assets/share-braze-loyalty.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fictional Braze Canvas migration. Four welcomes expected and four sends logged, with one duplicate and one missing enrolment.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Moving a Loyalty Welcome Journey to Braze">
+  <meta name="twitter:description" content="Four welcomes expected. Four sends logged. Which member was missed? Try the fictional cutover rehearsal.">
+  <meta name="twitter:image" content="https://danoishan.github.io/assets/share-braze-loyalty.png">
+  <meta name="twitter:image:alt" content="Fictional Braze Canvas migration. Four welcomes expected and four sends logged, with one duplicate and one missing enrolment.">
+  <link rel="preload" href="/assets/fonts/spectral-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles-base.css?v=4">
+  <link rel="stylesheet" href="/styles.css?v=10">
+  <link rel="stylesheet" href="/work/braze-welcome/rehearsal.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="wordmark" href="/">Danoishan Sinnathamby</a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/#work" aria-current="location">Work</a><a href="/brief.html">Recruiter brief</a><a href="/about.html">About</a><a href="/resume.html">Resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+  <header class="case-hero"><div class="wrap">
+    <a class="back-link" href="/#more-work">More delivery work</a>
+    <p class="project-context">Fictional work sample · Braze Canvas and Salesforce Marketing Cloud</p>
+    <h1>Moving a Loyalty Welcome Journey to Braze</h1>
+    <p class="case-dek">Four new members qualified for a welcome email. Salesforce Marketing Cloud and Braze logged four sends between them. I’d still hold the rollout. One member appears in both logs, and another is missing from both.</p>
+    <p class="case-note">I built this browser rehearsal with synthetic enrolments and send logs. The Canvas setup below is my proposed design for a pilot.</p>
+    <div class="hero-actions"><a class="button primary" href="#rehearsal">Compare the send logs</a></div>
+  </div></header>
+  <div class="wrap case-body"><div class="case-grid">
+    <nav class="case-nav" aria-label="On this page">
+      <a href="#rehearsal">The rehearsal</a>
+      <a href="#handoff">The handoff rule</a>
+      <a href="#canvas">The Braze build brief</a>
+      <a href="#release">The release decision</a>
+    </nav>
+    <article class="case-content">
+      <section id="rehearsal">
+        <h2>Which members did we miss?</h2>
+        <p>The handoff is at 10:00 UTC. Salesforce Marketing Cloud (SFMC) owns earlier enrolments. Braze owns enrolments from 10:00 onward. The fifth member opted out of loyalty emails, so neither platform should send to them.</p>
+        <div id="recorded-rehearsal" class="release-record">
+          <p><strong>First run. Hold the pilot.</strong> E-102 appears in both send logs. E-103, who joined at exactly 10:00, is missing. The four sends hide both errors.</p>
+          <p><strong>After the routing fix.</strong> Each of the four eligible enrolments appears once under the assigned sender. The opted-out member appears in neither export.</p>
+        </div>
+        <div id="rehearsal-tool" hidden>
+          <fieldset class="cutover-picker">
+            <legend>Choose the send logs</legend>
+            <label><input type="radio" name="rehearsal" value="first" checked> First run</label>
+            <label><input type="radio" name="rehearsal" value="corrected"> After the routing fix</label>
+          </fieldset>
+          <p class="evidence-callout" id="rehearsal-summary" role="status" aria-atomic="true"></p>
+          <table class="decision-table cutover-table">
+            <caption class="sr-only">Expected and logged senders by enrolment ID and time joined in UTC</caption>
+            <thead><tr><th scope="col">Enrolment</th><th scope="col">Expected</th><th scope="col">Logged</th><th scope="col">Result</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="handoff">
+        <h2>Who owns the 09:59 enrolment?</h2>
+        <p>E-102 joined at 09:59 and reached the new feed at 10:02. The old journey picked it up by join time. The new one picked it up by arrival time. Meanwhile, E-103 fell into a gap because the old rule stopped before 10:00 and the new rule started strictly after it.</p>
+        <p>I’d get the loyalty owner and both platform teams to agree on one clock and one boundary. The membership system assigns the sender when the member joins and saves that choice against the enrolment ID. A late file or a retry keeps its original owner. SFMC can finish the work already assigned to it.</p>
+      </section>
+      <section id="canvas">
+        <h2>What goes in the Braze build brief?</h2>
+        <dl class="story-ledger">
+          <div><dt>Engineering</dt><dd>Publish <code>loyalty_welcome_ready</code> for Braze-owned enrolments through <code>/users/track</code>. Use the stable member ID as <code>external_id</code> and pass the enrolment ID as an event property. Use the enrolment ID to block repeat dispatches. If the API acknowledgement is lost, reconcile the original attempt before retrying.</dd></div>
+          <div><dt>Canvas owner</dt><dd>Use action-based entry on that event, with re-entry off for this one-time member welcome. The email step requires global email opt-in and membership in the loyalty email subscription group. A member can qualify for general email and still decline loyalty messages.</dd></div>
+          <div><dt>My acceptance test</dt><dd>Follow one enrolment from the membership record to the intended Braze profile, Canvas entry and send record. Repeat the input, then withdraw loyalty consent for a second test member before the send. I’d need evidence of one welcome for the first member and zero for the second.</dd></div>
+        </dl>
+        <details class="cutover-event">
+          <summary>See the Braze event for the 10:00 enrolment</summary>
+          <pre class="code" tabindex="0" aria-label="Example Braze event payload"><code>{
+  "events": [{
+    "external_id": "member_103",
+    "name": "loyalty_welcome_ready",
+    "time": "2026-11-10T10:00:00Z",
+    "properties": {
+      "enrolment_id": "E-103"
+    }
+  }]
+}</code></pre>
+        </details>
+        <p class="case-note"><a href="https://www.braze.com/docs/api/objects_filters/event_object">Braze event fields</a> · <a href="https://www.braze.com/docs/user_guide/audience/subscription_preferences/subscription_groups">Email subscription groups</a></p>
+      </section>
+      <section id="release">
+        <h2>What would get my sign-off?</h2>
+        <p>The corrected rehearsal passes the routing check. Next I’d run a restricted pilot with internal test members. I’d have both operators show how each send maps back to its enrolment and confirm that both exports cover the full test window. A late export could look exactly like a missed welcome.</p>
+        <p>Once the client approves a customer cohort, I’d reconcile each batch by enrolment ID. If a duplicate or unexplained gap appears, I’d pause new entries, check both platforms for queued or completed sends, then bring the client a recovery list. Only members confirmed as missed and still opted in would go on it.</p>
+        <p class="case-note"><a href="https://www.braze.com/docs/user_guide/messaging/canvas/ideas_and_strategies/pre_post_launch_checklist">Braze Canvas launch checklist</a> · <a href="https://github.com/danoishan/danoishan.github.io/tree/main/work/braze-welcome">Rehearsal data, rules and tests</a></p>
+      </section>
+    </article>
+  </div></div>
+</main>
+<footer class="wrap footer">
+  <span>© <span data-year>2026</span> Danoishan Sinnathamby</span>
+  <nav aria-label="Footer navigation">
+    <a href="/artifacts/">Delivery examples</a><a href="/notes/">Notes</a><a href="/lab/waypoint-demo.html">Waypoint demo</a><a href="mailto:danoishan@gmail.com">Email</a><a href="https://www.linkedin.com/in/danoishan/">LinkedIn</a><a href="https://github.com/danoishan">GitHub</a>
+  </nav>
+</footer>
+<script src="/script.js?v=2" defer></script>
+<script type="module" src="/work/braze-welcome/view.mjs"></script>
+</body>
+</html>

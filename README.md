@@ -14,6 +14,8 @@ I lead technical project and program delivery across CRM, loyalty and customer d
 | [Enterprise delivery](https://danoishan.github.io/work/200m-messages.html) | How requirements, teams, testing and release decisions come together across customer communications programs |
 | [AI-assisted delivery review](https://danoishan.github.io/work/ai-delivery-workflows.html) | How I use AI and specialist review to surface requirements and QA questions |
 
+[Rehearse a Braze Canvas cutover](https://danoishan.github.io/work/braze-loyalty-cutover.html) to reconcile two fictional welcome-email send logs against the enrolments that qualified.
+
 [Run Waypoint](https://danoishan.github.io/lab/waypoint-demo.html) to test a fictional travel reminder against booking, identity and consent events. The [source and tests](lab/waypoint-demo/) run against 19 synthetic scenarios. [Delivery examples](artifacts/) show project decisions and a downloadable SAP cutover snapshot.
 
 ## Local development
@@ -28,7 +30,7 @@ Open `http://localhost:8000`. Run the checks with Python 3 and Node.js 20 or new
 
 ```sh
 python3 scripts/check_site.py
-node --test lab/waypoint-demo/test.mjs
+node --test lab/waypoint-demo/test.mjs work/braze-welcome/test.mjs
 node lab/waypoint-demo/run.mjs --check
 ```
 

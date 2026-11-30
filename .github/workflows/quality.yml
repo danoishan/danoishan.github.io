@@ -22,5 +22,7 @@ jobs:
         run: python3 scripts/check_site.py
       - name: Test Waypoint policy and mock transport
         run: node --test lab/waypoint-demo/test.mjs
+      - name: Test the Braze cutover rehearsal
+        run: node --test work/braze-welcome/test.mjs
       - name: Verify published scenario results
         run: node lab/waypoint-demo/run.mjs --check
