@@ -22,6 +22,9 @@
       tile.className = 'word-tile ' + (feedback[i] === 'correct position' ? 'correct' : feedback[i] === 'different position' ? 'present' : 'absent');
       tile.setAttribute('aria-hidden', 'true');
       tile.textContent = letter;
+      const symbol = document.createElement('small');
+      symbol.textContent = feedback[i] === 'correct position' ? '✓' : feedback[i] === 'different position' ? '↔' : '–';
+      tile.append(symbol);
       item.append(tile);
     });
     list.append(item);
@@ -29,5 +32,5 @@
     else if (tries === 6) { status.textContent = `Good game! The word was ${answer}.`; field.disabled = true; }
     else { status.textContent = `${6 - tries} ${6 - tries === 1 ? 'try' : 'tries'} left.`; field.value = ''; field.focus(); }
   });
-  reset.addEventListener('click', () => { tries = 0; field.disabled = false; field.value = ''; list.replaceChildren(); status.textContent = 'New game ready.'; field.focus(); });
+  reset.addEventListener('click', () => { tries = 0; field.disabled = false; field.value = ''; list.replaceChildren(); status.textContent = 'Same puzzle, six fresh tries.'; field.focus(); });
 })();

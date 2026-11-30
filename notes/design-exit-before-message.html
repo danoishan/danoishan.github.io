@@ -7,16 +7,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f3ea">
-<title>Design the Exit Before the Message | Danoishan Sinnathamby</title>
+<title>Design the exit before the message | Danoishan Sinnathamby</title>
 <link rel="canonical" href="https://danoishan.github.io/notes/design-exit-before-message.html">
 <meta name="description" content="A lifecycle design note on defining the business event that makes a triggered message irrelevant before building the message itself.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles-base.css?v=3">
-<link rel="stylesheet" href="/styles.css?v=9">
+<link rel="preload" href="/assets/fonts/spectral-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles-base.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=10">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Design the Exit Before the Message | Danoishan Sinnathamby">
+<meta property="og:title" content="Design the exit before the message | Danoishan Sinnathamby">
 <meta property="og:description" content="A lifecycle design note on defining the business event that makes a triggered message irrelevant before building the message itself.">
 <meta property="og:url" content="https://danoishan.github.io/notes/design-exit-before-message.html">
 <meta property="og:image" content="https://danoishan.github.io/assets/share-technical-delivery.png">
@@ -24,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Danoishan Sinnathamby. Technical Project and Program Delivery across CRM, customer data, loyalty and marketing technology.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Design the Exit Before the Message | Danoishan Sinnathamby">
+<meta name="twitter:title" content="Design the exit before the message | Danoishan Sinnathamby">
 <meta name="twitter:description" content="A lifecycle design note on defining the business event that makes a triggered message irrelevant before building the message itself.">
 <meta name="twitter:image" content="https://danoishan.github.io/assets/share-technical-delivery.png">
 <meta name="twitter:image:alt" content="Danoishan Sinnathamby. Technical Project and Program Delivery across CRM, customer data, loyalty and marketing technology.">
@@ -36,12 +34,12 @@
   <div class="wrap nav">
     <a class="wordmark" href="/">Danoishan Sinnathamby</a>
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="/#work">Work</a><a href="/#about">About</a><a href="/notes/" aria-current="location">Notes</a><a href="/resume.html">Resume</a>
+      <a href="/#work">Work</a><a href="/brief.html">Recruiter brief</a><a href="/about.html">About</a><a href="/resume.html">Resume</a>
     </nav>
   </div>
 </header><main id="main-content" tabindex="-1"><section class="case-hero"><div class="wrap">
-<a class="back-link" href="/notes/">← All notes</a><p class="eyebrow">SEP 2026 · Technical note</p>
-<h1>Design the exit before the message.</h1>
+<a class="back-link" href="/notes/">All notes</a><p class="eyebrow">SEP 2026 · Technical note</p>
+<h1>Design the exit before the message</h1>
 <p class="case-dek">A triggered journey is defined as much by what makes the message irrelevant as by what starts it.</p>
 </div></section><div class="case-body"><div class="wrap"><article class="case-content" style="max-width:760px;margin:0 auto"><section><h2>Someone books during the delay</h2>
 <p>A customer searches for a trip, leaves the site, and books in the app before the two-hour reminder goes out. The search is still valid history. The booking should end the reminder.</p>
@@ -91,17 +89,17 @@
 </div></section><section><h2>Exit events also reveal architecture questions.</h2>
 <p>Where does the business know the customer completed the action? How quickly does that truth reach the engagement platform? Is the event server-authoritative? Can the journey react before the next message step?</p>
 <p>Those questions often matter more than the creative because they determine whether the orchestration can stay aligned to reality.</p></section><section><h2>Put the exit in the brief</h2>
-<p>When designing a triggered journey, write the trigger and exit condition together. If the team cannot define the exit, the business rule probably is not finished yet.</p></section><section class="related-links"><p class="label">Keep going</p>
-<div>
-<a href="../lab/waypoint.html#journey"><small>Related lab</small><strong>Abandoned search journey</strong></a><a href="/artifacts/#validation"><small>Related artifact</small><strong>Billing validation path</strong></a>
-</div></section><section id="worked-example" class="note-worked-example"><p class="eyebrow">Worked example · October 9, 2026</p>
+<p>When designing a triggered journey, write the trigger and exit condition together. If the team cannot define the exit, the business rule probably is not finished yet.</p></section><section id="worked-example" class="note-worked-example"><p class="eyebrow">Waypoint · Fictional exercise</p>
 <h2>Test the exit before the reminder.</h2>
 <p>The matching-booking scenario suppresses search_01. The unrelated-booking scenario keeps search_01 eligible because the booking belongs to search_02. A third test delivers the matching booking before the delayed search event; the reminder remains suppressed. Matching on customer alone would fail this boundary.</p>
-<p><a class="case-link" href="../lab/waypoint-demo.html">Inspect the example →</a></p>
-<p class="case-note">Fictional local exercise; no live vendor or client outcome is asserted.</p></section></article></div></div></main><footer class="wrap footer">
+<p><a class="case-link" href="/lab/waypoint-demo.html?scenario=booked#exercise">Try the booking scenario</a></p>
+</section><section class="related-links"><h2>Related work</h2>
+<div>
+<a href="../lab/waypoint.html#journey"><small>Related lab</small><strong>Abandoned search journey</strong></a><a href="/artifacts/#validation"><small>Delivery example</small><strong>Billing validation path</strong></a>
+</div></section></article></div></div></main><footer class="wrap footer">
   <span>© <span data-year>2026</span> Danoishan Sinnathamby</span>
   <nav aria-label="Footer navigation">
-    <a href="/brief.html">Recruiter brief</a><a href="/lab/waypoint.html">Lab</a><a href="/artifacts/">Delivery examples</a><a href="mailto:danoishan@gmail.com">Email</a><a href="https://www.linkedin.com/in/danoishan/">LinkedIn</a><a href="https://github.com/danoishan">GitHub</a>
+    <a href="/artifacts/">Delivery examples</a><a href="/notes/">Notes</a><a href="/lab/waypoint-demo.html">Waypoint demo</a><a href="mailto:danoishan@gmail.com">Email</a><a href="https://www.linkedin.com/in/danoishan/">LinkedIn</a><a href="https://github.com/danoishan">GitHub</a>
   </nav>
 </footer>
 <script src="/script.js?v=2" defer></script>

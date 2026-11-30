@@ -7,16 +7,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f3ea">
-<title>SDK vs REST Is Usually an Ownership Question | Danoishan Sinnathamby</title>
+<title>Who owns this event? | Danoishan Sinnathamby</title>
 <link rel="canonical" href="https://danoishan.github.io/notes/sdk-vs-rest.html">
 <meta name="description" content="A technical note on choosing SDK vs REST based on where the behavior originates, data authority, latency and ownership.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles-base.css?v=3">
-<link rel="stylesheet" href="/styles.css?v=9">
+<link rel="preload" href="/assets/fonts/spectral-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles-base.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=10">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SDK vs REST Is Usually an Ownership Question | Danoishan Sinnathamby">
+<meta property="og:title" content="Who owns this event? | Danoishan Sinnathamby">
 <meta property="og:description" content="A technical note on choosing SDK vs REST based on where the behavior originates, data authority, latency and ownership.">
 <meta property="og:url" content="https://danoishan.github.io/notes/sdk-vs-rest.html">
 <meta property="og:image" content="https://danoishan.github.io/assets/share-technical-delivery.png">
@@ -24,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Danoishan Sinnathamby. Technical Project and Program Delivery across CRM, customer data, loyalty and marketing technology.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SDK vs REST Is Usually an Ownership Question | Danoishan Sinnathamby">
+<meta name="twitter:title" content="Who owns this event? | Danoishan Sinnathamby">
 <meta name="twitter:description" content="A technical note on choosing SDK vs REST based on where the behavior originates, data authority, latency and ownership.">
 <meta name="twitter:image" content="https://danoishan.github.io/assets/share-technical-delivery.png">
 <meta name="twitter:image:alt" content="Danoishan Sinnathamby. Technical Project and Program Delivery across CRM, customer data, loyalty and marketing technology.">
@@ -36,24 +34,24 @@
   <div class="wrap nav">
     <a class="wordmark" href="/">Danoishan Sinnathamby</a>
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="/#work">Work</a><a href="/#about">About</a><a href="/notes/" aria-current="location">Notes</a><a href="/resume.html">Resume</a>
+      <a href="/#work">Work</a><a href="/brief.html">Recruiter brief</a><a href="/about.html">About</a><a href="/resume.html">Resume</a>
     </nav>
   </div>
 </header><main id="main-content" tabindex="-1"><section class="case-hero"><div class="wrap">
-<a class="back-link" href="/notes/">← All notes</a><p class="eyebrow">SEP 2026 · Technical note</p>
-<h1>SDK vs REST is usually an ownership question.</h1>
+<a class="back-link" href="/notes/">All notes</a><p class="eyebrow">SEP 2026 · Technical note</p>
+<h1>Who owns this event?</h1>
 <p class="case-dek">The transport decision should follow the source of truth decision.</p>
-</div></section><div class="case-body"><div class="wrap"><article class="case-content" style="max-width:760px;margin:0 auto"><section><h2>“Which API should we use?” is often the second question.</h2>
+</div></section><div class="case-body"><div class="wrap"><article class="case-content" style="max-width:760px;margin:0 auto"><section><h2>Where does the event happen?</h2>
 <p>The more useful first question is: where does the event become true?</p>
 <p>A screen view, button tap or in-app search originates on the client. A completed purchase, refund or account status change may become authoritative on the server. Once that ownership is clear, the transport choice becomes much easier.</p>
-<div class="pullquote">Send the event from the system that is best positioned to know it is true.</div></section><section><h2>Client behaviour and business truth are different.</h2>
+<div class="pullquote">Send the event from the system that is best positioned to know it is true.</div></section><section><h2>Who can confirm each event?</h2>
 <div class="artifact">
 <div class="artifact-head">
 <span>Pattern</span><span>Typical source</span>
 </div>
 <div class="artifact-body"><div class="table-scroll" role="region" tabindex="0" aria-label="Client behaviour and business truth are different.">
 <table>
-<caption class="sr-only">Client behaviour and business truth are different.</caption>
+<caption class="sr-only">Who can confirm each event?</caption>
 <thead><tr>
 <th scope="col">Event</th>
 <th scope="col">Preferred owner</th>
@@ -86,13 +84,13 @@
 </div></section><section><h2>Reliability changes the answer too.</h2>
 <p>If an event must survive a closed browser, intermittent mobile connection or client manipulation, server-side delivery may be safer. If the event is inherently behavioural and useful even before identification, the SDK may be the natural source.</p>
 <p>The goal is not ideological purity. It is to avoid having two systems independently claim authority over the same fact.</p></section><section><h2>Decide who owns the event</h2>
-<p>Before choosing SDK or REST, write one sentence: “This event becomes true when ___, and ___ is the system that knows that first with enough authority.” Then choose the transport that preserves that ownership.</p></section><section class="related-links"><p class="label">Keep going</p>
+<p>Before choosing SDK or REST, ask who can verify that the event happened. The app can report that a traveller tapped Book. Only the booking service can confirm the reservation. That distinction determines which system should publish each event.</p></section><section class="related-links"><h2>Related work</h2>
 <div>
 <a href="../lab/waypoint.html#ingestion"><small>Related lab</small><strong>Waypoint ingestion choices</strong></a><a href="../work/80-percent-drop.html"><small>Related case</small><strong>Investigating lost form submissions</strong></a>
 </div></section></article></div></div></main><footer class="wrap footer">
   <span>© <span data-year>2026</span> Danoishan Sinnathamby</span>
   <nav aria-label="Footer navigation">
-    <a href="/brief.html">Recruiter brief</a><a href="/lab/waypoint.html">Lab</a><a href="/artifacts/">Delivery examples</a><a href="mailto:danoishan@gmail.com">Email</a><a href="https://www.linkedin.com/in/danoishan/">LinkedIn</a><a href="https://github.com/danoishan">GitHub</a>
+    <a href="/artifacts/">Delivery examples</a><a href="/notes/">Notes</a><a href="/lab/waypoint-demo.html">Waypoint demo</a><a href="mailto:danoishan@gmail.com">Email</a><a href="https://www.linkedin.com/in/danoishan/">LinkedIn</a><a href="https://github.com/danoishan">GitHub</a>
   </nav>
 </footer>
 <script src="/script.js?v=2" defer></script>

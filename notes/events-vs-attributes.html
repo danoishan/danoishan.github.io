@@ -7,16 +7,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f3ea">
-<title>Events Describe Moments. Attributes Describe State. | Danoishan Sinnathamby</title>
+<title>Choosing between events and attributes | Danoishan Sinnathamby</title>
 <link rel="canonical" href="https://danoishan.github.io/notes/events-vs-attributes.html">
 <meta name="description" content="A technical note on modeling moments as events and durable state as attributes in customer data and lifecycle systems.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles-base.css?v=3">
-<link rel="stylesheet" href="/styles.css?v=9">
+<link rel="preload" href="/assets/fonts/spectral-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles-base.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=10">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Events Describe Moments. Attributes Describe State. | Danoishan Sinnathamby">
+<meta property="og:title" content="Choosing between events and attributes | Danoishan Sinnathamby">
 <meta property="og:description" content="A technical note on modeling moments as events and durable state as attributes in customer data and lifecycle systems.">
 <meta property="og:url" content="https://danoishan.github.io/notes/events-vs-attributes.html">
 <meta property="og:image" content="https://danoishan.github.io/assets/share-technical-delivery.png">
@@ -24,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Danoishan Sinnathamby. Technical Project and Program Delivery across CRM, customer data, loyalty and marketing technology.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Events Describe Moments. Attributes Describe State. | Danoishan Sinnathamby">
+<meta name="twitter:title" content="Choosing between events and attributes | Danoishan Sinnathamby">
 <meta name="twitter:description" content="A technical note on modeling moments as events and durable state as attributes in customer data and lifecycle systems.">
 <meta name="twitter:image" content="https://danoishan.github.io/assets/share-technical-delivery.png">
 <meta name="twitter:image:alt" content="Danoishan Sinnathamby. Technical Project and Program Delivery across CRM, customer data, loyalty and marketing technology.">
@@ -36,14 +34,14 @@
   <div class="wrap nav">
     <a class="wordmark" href="/">Danoishan Sinnathamby</a>
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="/#work">Work</a><a href="/#about">About</a><a href="/notes/" aria-current="location">Notes</a><a href="/resume.html">Resume</a>
+      <a href="/#work">Work</a><a href="/brief.html">Recruiter brief</a><a href="/about.html">About</a><a href="/resume.html">Resume</a>
     </nav>
   </div>
 </header><main id="main-content" tabindex="-1"><section class="case-hero"><div class="wrap">
-<a class="back-link" href="/notes/">← All notes</a><p class="eyebrow">SEP 2026 · Technical note</p>
-<h1>Events describe moments. Attributes describe state.</h1>
+<a class="back-link" href="/notes/">All notes</a><p class="eyebrow">SEP 2026 · Technical note</p>
+<h1>Choosing between events and attributes</h1>
 <p class="case-dek">Lifecycle logic gets easier when transient behaviour and durable customer state are modeled differently.</p>
-</div></section><div class="case-body"><div class="wrap"><article class="case-content" style="max-width:760px;margin:0 auto"><section><h2>Both can describe the same customer, but they answer different questions.</h2>
+</div></section><div class="case-body"><div class="wrap"><article class="case-content" style="max-width:760px;margin:0 auto"><section><h2>A booking and a booking count</h2>
 <p>“Customer booked Paris” is a moment. “Customer has three lifetime bookings” is state. One is useful for triggering a journey around what just happened. The other is useful for segmentation and decisions that need the current truth.</p>
 <div class="pullquote">Use events to remember that something happened. Use attributes to know what is true now.</div></section><section><h2>Why the distinction matters.</h2>
 <p>If durable state is represented only as a stream of events, every downstream team has to reconstruct the current answer. If every moment is flattened into attributes, you lose useful sequence and timing.</p>
@@ -89,14 +87,14 @@
 </table>
 </div></div>
 </div></section><section><h2>Some data should exist in both forms.</h2>
-<p>A purchase can be an event because the moment matters, while lifetime purchase count and last purchase date are durable state updated as a consequence. The mistake is assuming the same shape should serve every use case.</p></section><section><h2>The practical rule.</h2>
-<p>Ask whether downstream users need to know that something happened, what is true now, or both. Model from that requirement rather than from whichever API field is easiest to populate.</p></section><section class="related-links"><p class="label">Keep going</p>
+<p>A purchase can be an event because the moment matters, while lifetime purchase count and last purchase date are durable state updated as a consequence. The mistake is assuming the same shape should serve every use case.</p></section><section><h2>The decision in practice</h2>
+<p>Ask whether downstream users need to know that something happened, what is true now, or both. Model from that requirement rather than from whichever API field is easiest to populate.</p></section><section class="related-links"><h2>Related work</h2>
 <div>
-<a href="../lab/waypoint.html#ingestion"><small>Related lab</small><strong>Waypoint data model</strong></a><a href="/artifacts/#handoff"><small>Related artifact</small><strong>SAP cutover handoff</strong></a>
+<a href="../lab/waypoint.html#ingestion"><small>Related lab</small><strong>Waypoint data model</strong></a><a href="/artifacts/#handoff"><small>Delivery example</small><strong>SAP cutover handoff</strong></a>
 </div></section></article></div></div></main><footer class="wrap footer">
   <span>© <span data-year>2026</span> Danoishan Sinnathamby</span>
   <nav aria-label="Footer navigation">
-    <a href="/brief.html">Recruiter brief</a><a href="/lab/waypoint.html">Lab</a><a href="/artifacts/">Delivery examples</a><a href="mailto:danoishan@gmail.com">Email</a><a href="https://www.linkedin.com/in/danoishan/">LinkedIn</a><a href="https://github.com/danoishan">GitHub</a>
+    <a href="/artifacts/">Delivery examples</a><a href="/notes/">Notes</a><a href="/lab/waypoint-demo.html">Waypoint demo</a><a href="mailto:danoishan@gmail.com">Email</a><a href="https://www.linkedin.com/in/danoishan/">LinkedIn</a><a href="https://github.com/danoishan">GitHub</a>
   </nav>
 </footer>
 <script src="/script.js?v=2" defer></script>

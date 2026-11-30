@@ -10,11 +10,9 @@
 <title>Waypoint | Danoishan Sinnathamby</title>
 <link rel="canonical" href="https://danoishan.github.io/lab/waypoint-demo.html">
 <meta name="description" content="Try a fictional travel reminder with a matching booking, a different booking or an opt-out. Compare the decision with the events that produced it.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles-base.css?v=3">
-<link rel="stylesheet" href="/styles.css?v=9">
+<link rel="preload" href="/assets/fonts/spectral-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles-base.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=10">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Waypoint | Danoishan Sinnathamby">
 <meta property="og:description" content="Try a fictional travel reminder with a matching booking, a different booking or an opt-out. Compare the decision with the events that produced it.">
@@ -36,11 +34,11 @@
   <div class="wrap nav">
     <a class="wordmark" href="/">Danoishan Sinnathamby</a>
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="/#work">Work</a><a href="/#about">About</a><a href="/brief.html">Recruiter brief</a><a href="/resume.html">Resume</a>
+      <a href="/#work">Work</a><a href="/brief.html">Recruiter brief</a><a href="/about.html">About</a><a href="/resume.html">Resume</a>
     </nav>
   </div>
 </header><main id="main-content" tabindex="-1"><section class="case-hero"><div class="wrap">
-<a class="back-link" href="/#more-work">Portfolio</a><p class="project-context">Waypoint · Interactive work sample</p>
+<a class="back-link" href="/#notes">Working examples</a><p class="project-context">Waypoint · Interactive work sample</p>
 <h1>Should this reminder go out?</h1>
 <p class="case-dek">A customer searches for a trip, leaves, and books before their reminder is due. Change the booking or the customer’s consent and see who still qualifies.</p>
 <p class="case-note">I built this AI-assisted exercise with fictional travel data. It runs in your browser.</p>
@@ -71,13 +69,13 @@
     <div><dt>Opt-out after entry</dt><dd>Expected and observed: the reminder is suppressed. <a href="?scenario=opt-out#exercise">Run this scenario</a></dd></div>
     <div><dt>Two open searches</dt><dd>Expected and observed: both searches qualify independently. <a href="?scenario=two-searches#exercise">Run this scenario</a></dd></div>
   </dl>
-  <p>The browser and automated tests use the same rules across 19 scenarios. The model evaluates eligibility in the browser and does not send messages.</p>
-  <div class="hero-actions"><a class="button" href="https://github.com/danoishan/danoishan.github.io/tree/main/lab/waypoint-demo">Explore the source and tests</a></div>
+  <p>The browser and automated tests use the same rules across 19 scenarios. The model returns an eligibility decision for each search.</p>
+  <div class="hero-actions"><a class="button" href="/lab/waypoint.html#journey">Read the reminder design</a><a class="text-link" href="https://github.com/danoishan/danoishan.github.io/tree/main/lab/waypoint-demo">Explore the source and tests</a></div>
 </section>
 </div></div></main><footer class="wrap footer">
   <span>© <span data-year>2026</span> Danoishan Sinnathamby</span>
   <nav aria-label="Footer navigation">
-    <a href="/lab/waypoint-demo.html">Waypoint demo</a><a href="mailto:danoishan@gmail.com">Email</a><a href="https://www.linkedin.com/in/danoishan/">LinkedIn</a><a href="https://github.com/danoishan">GitHub</a>
+    <a href="/artifacts/">Delivery examples</a><a href="/notes/">Notes</a><a href="/lab/waypoint-demo.html">Waypoint demo</a><a href="mailto:danoishan@gmail.com">Email</a><a href="https://www.linkedin.com/in/danoishan/">LinkedIn</a><a href="https://github.com/danoishan">GitHub</a>
   </nav>
 </footer>
 <script src="/script.js?v=2" defer></script><script type="module" src="waypoint-demo/browser.mjs?v=2"></script>

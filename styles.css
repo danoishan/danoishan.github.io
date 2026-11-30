@@ -8,11 +8,12 @@
 }
 .home-intro h1, .brief-intro h1, .case-hero h1 {
   margin: 0;
-  font: 400 clamp(2.4rem, 5.5vw, 4.8rem)/.99 var(--serif);
+  font: 400 clamp(2.25rem, 4.8vw, 3.85rem)/1.14 var(--serif);
+  text-wrap: balance;
   letter-spacing: 0;
   overflow-wrap: anywhere;
 }
-.home-intro h1 { max-width: 25ch; font-size: clamp(2.45rem, 4.45vw, 3.85rem); text-wrap: balance; }
+.home-intro h1 { max-width: 46rem; }
 .intro-role {
   margin: 0 0 13px;
   color: var(--accent);
@@ -42,7 +43,8 @@
 }
 .home-section-heading h2, .home-about h2 {
   margin: 0;
-  font: 400 clamp(1.85rem, 3vw, 2.7rem)/1.03 var(--serif);
+  font: 400 clamp(1.75rem, 2.9vw, 2.5rem)/1.18 var(--serif);
+  text-wrap: balance;
   letter-spacing: 0;
 }
 .home-section-heading > a { font-size: .875rem; }
@@ -56,7 +58,8 @@
 .project-context { color: var(--muted); font-size: .8125rem; font-weight: 500; margin: 0 0 7px; }
 .featured-case h3, .selected-pair h3 {
   margin: 0;
-  font: 400 clamp(1.6rem, 3.15vw, 2.55rem)/1.03 var(--serif);
+  font: 400 clamp(1.55rem, 2.9vw, 2.3rem)/1.22 var(--serif);
+  text-wrap: balance;
   letter-spacing: 0;
 }
 .featured-case h3 a, .selected-pair h3 a { color: var(--ink); text-decoration-color: var(--line); text-decoration-thickness: 1px; }
@@ -78,10 +81,10 @@
 
 .selected-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 45px; }
 .selected-pair article { border-top: 1px solid var(--line); padding-top: 16px; }
-.selected-pair h3 { font-size: clamp(1.55rem, 2.6vw, 2.1rem); }
+.selected-pair h3 { font-size: clamp(1.45rem, 2.45vw, 1.95rem); }
 .home-about {
   display: grid;
-  grid-template-columns: minmax(0, 57ch) 170px;
+  grid-template-columns: minmax(0, 57ch) clamp(100px, 12vw, 132px);
   align-items: start;
   gap: clamp(24px, 5vw, 64px);
   padding-block: 35px;
@@ -109,6 +112,8 @@
 .brief-work .selected-pair article { padding-top: 12px; }
 .brief-role .story-ledger { max-width: 850px; }
 .brief-role > p, .home-sample > p { max-width: 66ch; }
+.home-sample .link-list { margin-top: 14px; }
+.reading-column { max-width: 47.5rem; }
 .bookmark { display: block; height: 0; }
 .sample-downloads { max-width: 72ch; border-block-start: 1px solid var(--line); padding-top: 12px; }
 .sample-downloads summary { min-height: 36px; cursor: pointer; font-weight: 600; }
@@ -117,7 +122,7 @@
 
 /* Reading pages */
 .case-hero { border-bottom: 1px solid var(--line); padding: clamp(31px, 4.5vw, 61px) 0 clamp(22px, 4vw, 44px); }
-.case-hero h1 { max-width: 19ch; }
+.case-hero h1 { max-width: 53rem; }
 .back-link { display: inline-block; margin-bottom: 14px; font-size: .875rem; }
 .case-dek { max-width: 64ch; margin: 13px 0 0; color: var(--muted); font-size: clamp(1.03rem, 1.8vw, 1.23rem); }
 .case-note {
@@ -149,10 +154,11 @@
 .case-content section:last-child { margin-bottom: 0; }
 .case-content h2 {
   margin: 0 0 9px;
-  font: 400 clamp(1.95rem, 3.8vw, 2.9rem)/1.04 var(--serif);
+  font: 400 clamp(1.65rem, 3vw, 2.35rem)/1.2 var(--serif);
+  text-wrap: balance;
   letter-spacing: 0;
 }
-.case-content h3 { margin: 22px 0 5px; font-size: 1.13rem; line-height: 1.35; }
+.case-content h3 { margin: 22px 0 5px; font-size: 1.13rem; line-height: 1.45; }
 .case-content p { max-width: 73ch; margin: 9px 0; }
 .case-content p.project-context { margin-top: 0; }
 .case-content p.case-note { margin-top: 11px; }
@@ -166,7 +172,7 @@
   margin: 21px 0;
   padding: 8px 0 8px 14px;
   border-left: 2px solid var(--accent);
-  font: 400 1.45rem/1.22 var(--serif);
+  font: 400 1.4rem/1.37 var(--serif);
 }
 
 .story-ledger { margin: 12px 0; }
@@ -216,7 +222,7 @@
   padding-block: 12px;
   border-top: 1px solid var(--line);
 }
-.review-examples blockquote { margin: 0; font: 400 1.35rem/1.19 var(--serif); }
+.review-examples blockquote { margin: 0; font: 400 1.3rem/1.35 var(--serif); }
 .review-examples dl { margin: 0; }
 .review-examples dl > div + div { margin-top: 7px; }
 .review-examples dd { font-size: .9375rem; }
@@ -307,23 +313,23 @@
 @media (max-width: 620px) {
   .home-intro { display: block; padding-block: 24px 27px; }
   .intro-role { font-size: .875rem; margin-bottom: 10px; }
-  .home-intro h1 { max-width: 22ch; font-size: clamp(2.2rem, 9.2vw, 3.05rem); text-wrap: wrap; }
-  .home-intro .home-dek { margin-top: 10px; font-size: .9375rem; }
+  .home-intro h1 { font-size: clamp(2.1rem, 8.5vw, 3rem); }
+  .home-intro .home-dek { margin-top: 10px; font-size: 1rem; }
   .home-scale { margin-top: 9px; }
   .home-portrait { display: none; }
   .home-intro .hero-actions { margin-top: 14px; }
   .hero-actions { gap: 7px; }
-  .button { padding-inline: 10px; font-size: .8125rem; }
+  .button { padding-inline: 10px; font-size: .875rem; }
   .home-section { padding-block: 19px 25px; }
   .featured-case, .selected-pair, .home-about, .link-list article { grid-template-columns: minmax(0, 1fr); }
   .featured-case { padding-block: 3px 17px; }
-  .featured-case p:last-child, .selected-pair p:last-child { font-size: .9375rem; }
+  .featured-case p:last-child, .selected-pair p:last-child { font-size: 1rem; }
   .selected-pair { gap: 14px; }
   .selected-pair article { padding-top: 12px; }
   .home-about { row-gap: 16px; }
-  .about-photo { width: min(100%, 156px); }
+  .about-photo { width: min(100%, 118px); }
   .brief-intro { padding-block: 27px 22px; }
-  .case-hero h1, .brief-intro h1 { font-size: clamp(2.35rem, 10vw, 3.25rem); }
+  .case-hero h1, .brief-intro h1 { font-size: clamp(2.05rem, 8.4vw, 3rem); }
   .case-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-fact:nth-child(2n) { border-right: 0; }
   .case-fact:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
@@ -335,7 +341,6 @@
 }
 
 @media (max-width: 375px) {
-  .home-intro h1 { font-size: 2.13rem; }
   .demo-controls { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -386,6 +391,7 @@
 #guesses { padding-left: 1.5rem; }
 #guesses li { margin: .7rem 0; }
 .word-tile { display: inline-block; margin: 2px 3px; padding: .25rem .5rem; min-width: 2rem; text-align: center; font-weight: 700; border: 1px solid var(--line); }
+.word-tile small { display: block; font-size: .7em; line-height: 1.1; }
 .word-tile.correct { background: #326344; color: white; }
 .word-tile.present { background: #76580e; color: white; }
 .word-tile.absent { background: #505453; color: white; }

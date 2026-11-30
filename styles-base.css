@@ -1,3 +1,19 @@
+@font-face {
+  font-family: 'Spectral';
+  src: url('/assets/fonts/spectral-regular-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  src: url('/assets/fonts/public-sans-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   --paper: #f6f3ea;
   --paper-2: #ede8db;
@@ -8,7 +24,7 @@
   --soft: #e5ebf8;
   --fault: #742d24;
   --fault-bg: #f5e0d9;
-  --serif: 'Instrument Serif', Georgia, serif;
+  --serif: 'Spectral', Georgia, serif;
   --sans: 'Public Sans', system-ui, sans-serif;
   --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
   --max: 1120px;
@@ -92,7 +108,7 @@ main:focus { outline: none; }
   margin-right: auto;
   font-size: .97rem;
   font-weight: 700;
-  letter-spacing: -.035em;
+  letter-spacing: 0;
 }
 .nav-links { display: flex; align-items: center; gap: 24px; }
 .nav-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
@@ -159,6 +175,10 @@ main:focus { outline: none; }
   .theme-toggle { grid-row: 1; grid-column: 2; height: 38px; }
   .footer { display: block; }
   .footer nav { margin-top: 7px; }
+}
+
+@media (max-width: 375px) {
+  .nav-links { justify-content: space-between; gap: 0 8px; }
 }
 
 @media print {
